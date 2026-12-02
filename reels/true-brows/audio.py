@@ -126,8 +126,8 @@ for b in range(nbars):
         if tb >= GROOVE_END or in_break(tb): continue
         place(drums, K, tb, 1.0)
         if q in (1, 3) and b > 0: place(drums, C, tb, .42, .05)
-        place(drums, hat(), tb + BEAT / 2, .33, .25)
-        if b >= 1: place(drums, hat(), tb + BEAT * .75, .12, -.3)
+        place(drums, hat(), tb + BEAT / 2, .24, .25)
+        if b >= 1: place(drums, hat(), tb + BEAT * .75, .07, -.3)
         # offbeat bass
         place(bass, bass_note(midi(bass_m + 12), int(BEAT * .45 * SR)), tb + BEAT / 2, .55)
         if q == 0: place(bass, bass_note(midi(bass_m + 12), int(BEAT * .3 * SR)), tb, .3)
@@ -211,21 +211,17 @@ def shimmer():
     s = sum(np.sin(2 * np.pi * f * tt + i) * np.exp(-tt / (.35 - i * .05)) for i, f in enumerate([1568, 2093, 2637, 3136]))
     return s * .25 * np.minimum(1, tt / .01)
 
-WHOOSH = [3.17, 6.62, 8.72, 10.62, 13.22, 18.0, 24.7, 27.12, 30.24, 31.44, 38.35]
-for i, tw in enumerate(WHOOSH):
-    place(sfx, whoosh(.42, i % 2 == 0), tw - .2, .55)
+# sin whooshes (efectos de aire): solo toques sutiles
 POPS = [(7.3, 1), (11.34, 1), (11.98, .8), (13.62, .8), (14.3, .8), (15.95, .8), (17.3, .8),
         (23.26, 1.2), (26.74, 1), (28.52, .9), (29.78, .8), (30.74, 1), (33.34, .9), (37.36, .8), (39.78, .9)]
 for tp, g in POPS:
-    place(sfx, pop(), tp, .32 * g)
+    place(sfx, pop(), tp, .22 * g)
 for tp in (19.8, 20.68, 21.56, 22.06):
     place(sfx, tick(), tp + .12, .3); place(sfx, pop(1200, 500, .07), tp, .22)
 place(sfx, tick(), 35.48, .35); place(sfx, pop(700, 1100, .1), 35.4, .3)
-place(sfx, whoosh(.22, True), 29.95, .35)   # strike
-place(sfx, impact(), 0.0, .75)
-place(sfx, impact(), 36.72, .7)
-place(sfx, impact(.9), GROOVE_END, .45)
-place(sfx, riser(BREAK[1] - BREAK[0]), BREAK[0], .32)
+place(sfx, impact(), 0.0, .5)
+place(sfx, impact(), 36.72, .45)
+place(sfx, impact(.9), GROOVE_END, .3)
 for k in range(6):
     place(sfx, click(), 39.26 + k * .055, .35, .1)
 place(sfx, pop(500, 900, .12), 39.7, .3)
@@ -250,7 +246,8 @@ duck = 1 - .5 * np.clip(venv / (venv.max() * .25), 0, 1)
 duck = lfilter([.0008], [1, -.9992], duck)  # slow release
 music = norm_to(music, -26.0) * duck[:, None]
 music[:int(.05 * SR)] *= np.linspace(0, 1, int(.05 * SR))[:, None]
-sfx = norm_to(sfx, -27.0)
+sfx = sfx * .4  # nivel fijo y discreto (sin normalizar)
+print("sfx LUFS", round(meter.integrated_loudness(sfx), 1), "peak dB", round(20 * np.log10(np.abs(sfx).max()), 1))
 
 def finish(x, path):
     x = norm_to(x, -14.0)
