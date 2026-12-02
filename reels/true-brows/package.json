@@ -1,0 +1,9 @@
+{
+  "name": "reel-true-brows",
+  "private": true,
+  "description": "Gráficos animados del reel True Brows (DBÚ Academy) renderizados con Playwright",
+  "dependencies": {
+    "@fontsource/inter-tight": "^5.3.0",
+    "@fontsource/montserrat": "^5.3.0"
+  }
+}

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Overlay True Brows</title>
+<style>
+@font-face{font-family:IT;font-weight:700;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2)}
+@font-face{font-family:IT;font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+@font-face{font-family:IT;font-weight:900;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-900-normal.woff2)}
+@font-face{font-family:MS;font-weight:500;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:MS;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:MS;font-weight:700;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2)}
+:root{--vino:#6B1B28;--vino2:#8C2738;--crema:#F5F1EA;--negro:#141213}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{position:relative;font-family:IT,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.abs{position:absolute;left:0;width:1080px}
+.c{display:flex;flex-direction:column;align-items:center;text-align:center}
+.o0{opacity:0}
+.mask{overflow:hidden;display:block;padding:0 20px}
+.mask>.in{display:block}
+.label{font-family:MS;font-weight:600;font-size:34px;letter-spacing:.3em;text-transform:uppercase;padding-left:.3em}
+.big{font-weight:900;letter-spacing:-.03em;line-height:.9;text-transform:uppercase}
+.ts{text-shadow:0 6px 30px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.35)}
+.pill{display:inline-block;background:var(--vino);color:#fff;border:4px solid #fff;border-radius:999px;
+  font-weight:800;text-transform:uppercase;letter-spacing:-.01em;padding:.12em .55em .14em;
+  box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card{background:var(--crema);color:var(--negro);border-radius:34px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+/* progress + watermark */
+#bar{position:absolute;left:0;top:0;width:1080px;height:9px;background:rgba(255,255,255,.28)}
+#barf{height:100%;width:0;background:var(--vino);box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+#wm{position:absolute;top:196px;left:415px;width:250px;opacity:0}
+#wm svg path{fill:#fff}
+#shade{position:absolute;inset:0;opacity:0;
+  background:linear-gradient(180deg,rgba(10,6,7,.15) 0%,rgba(10,6,7,.62) 34%,rgba(10,6,7,.70) 62%,rgba(10,6,7,.25) 100%)}
+#capshade{position:absolute;left:0;top:1000px;width:1080px;height:560px;opacity:0;
+  background:radial-gradient(60% 45% at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,0))}
+/* captions */
+#cap{position:absolute;left:60px;width:900px;top:1190px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px}
+.w{display:inline-block;font-weight:800;font-size:88px;line-height:1.05;letter-spacing:-.015em;text-transform:uppercase;
+  text-shadow:0 5px 0 rgba(0,0,0,.28),0 0 28px rgba(0,0,0,.6);transform-origin:50% 70%}
+.w.k{background:var(--vino);border:4px solid #fff;border-radius:18px;padding:0 .22em;text-shadow:none;
+  box-shadow:0 10px 26px rgba(0,0,0,.35)}
+/* icons */
+.ico svg{display:block}
+</style>
+</head>
+<body>
+<div id="shade"></div>
+<div id="capshade"></div>
+<div id="bar"><div id="barf"></div></div>
+<div id="wm"></div>
+
+<!-- HOOK -->
+<div id="hook" class="abs c" style="top:720px">
+  <div id="h_pill" class="pill o0" style="font-family:MS;font-weight:600;font-size:34px;letter-spacing:.32em;padding:.42em .7em .42em 1.02em;border-width:3px">Masterclass</div>
+  <div style="margin-top:26px"><div id="h_true" class="big ts" style="font-size:240px">True</div></div>
+  <div style="margin-top:-4px"><div id="h_brows" class="big ts" style="font-size:240px">Brows</div></div>
+  <div id="h_line" style="width:620px;height:16px;background:var(--vino);border:3px solid #fff;border-radius:10px;margin-top:22px;transform-origin:0 50%;transform:scaleX(0)"></div>
+  <div id="h_sub" class="label ts o0" style="margin-top:34px;font-size:35px">Micropigmentación de cejas</div>
+</div>
+
+<!-- CAPTIONS -->
+<div id="cap"></div>
+<div id="heart" class="ico o0" style="position:absolute;left:470px;top:1040px;width:140px">
+  <svg viewBox="0 0 100 92"><path d="M50 88 C20 66 4 50 4 30 C4 15 15 4 29 4 C38 4 46 9 50 17 C54 9 62 4 71 4 C85 4 96 15 96 30 C96 50 80 66 50 88Z" fill="#6B1B28" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg>
+</div>
+<div id="warn" class="o0" style="position:absolute;left:470px;top:1030px;width:140px;height:140px">
+  <div id="warn_a" class="ico" style="position:absolute;inset:0">
+    <svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="64" fill="#6B1B28" stroke="#fff" stroke-width="6"/>
+      <path d="M70 34 L106 98 H34 Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M70 58 V78" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="70" cy="89" r="5" fill="#fff"/></svg>
+  </div>
+  <div id="warn_b" class="ico" style="position:absolute;inset:0;opacity:0">
+    <svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="64" fill="#6B1B28" stroke="#fff" stroke-width="6"/>
+      <path d="M42 72 L62 92 L100 50" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</div>
+
+<!-- PARA TI -->
+<div id="m_ti" class="abs c" style="top:880px">
+  <div style="display:flex;gap:30px">
+    <div id="ti_w0" class="big ts o0" style="font-size:160px">Es</div>
+    <div id="ti_w1" class="big ts o0" style="font-size:160px">para</div>
+    <div id="ti_w2" class="big ts o0" style="font-size:160px">ti</div>
+  </div>
+  <div id="ti_pill" class="pill o0" style="font-size:70px;margin-top:30px">si eres principiante</div>
+  <div id="ti_sub" class="label ts o0" style="margin-top:40px">y quieres aprender</div>
+</div>
+
+<!-- KIT -->
+<div id="m_kit" class="abs c" style="top:840px">
+  <div id="kit_lab" class="label ts o0">Obtendrás un</div>
+  <div style="display:flex;align-items:center;gap:26px;margin-top:22px">
+    <div id="kit_ico" class="ico o0" style="width:150px">
+      <svg viewBox="0 0 120 120"><g fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M60 14 L104 34 L104 84 L60 106 L16 84 L16 34 Z" fill="#6B1B28"/><path d="M16 34 L60 56 L104 34"/><path d="M60 56 V106"/><path d="M38 24 L82 45"/></g></svg>
+    </div>
+    <div id="kit_w0" class="big ts o0" style="font-size:180px">Kit</div>
+  </div>
+  <div id="kit_w1" class="big ts o0" style="font-size:168px;margin-top:4px">completo</div>
+  <div id="kit_pill" class="pill o0" style="font-size:54px;margin-top:34px">con todos los materiales</div>
+</div>
+
+<!-- PASOS -->
+<div id="m_steps" class="abs" style="top:770px;left:110px;width:860px">
+  <div id="st_card" class="card o0" style="padding:46px 54px 40px">
+    <div class="label" style="color:var(--vino);font-size:27px;letter-spacing:.28em">Así vas a aprender</div>
+    <div id="st_rows" style="position:relative;margin-top:24px;overflow:hidden;height:0">
+      <div id="st_track" style="position:absolute;left:37px;top:40px;width:6px;height:0;background:var(--vino);border-radius:3px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TECNICAS -->
+<div id="m_tech" class="abs" style="top:820px;left:70px;width:870px">
+  <div id="te_card" class="card o0" style="padding:42px 48px 40px">
+    <div class="label" style="color:var(--vino);font-size:26px;letter-spacing:.28em">Aprenderás las técnicas</div>
+    <div id="te_title" class="big" style="font-size:78px;margin-top:10px;letter-spacing:-.025em">en tendencia</div>
+    <div id="te_rows" style="margin-top:22px;overflow:hidden;height:0;padding:0 6px;margin-left:-6px;margin-right:-6px"></div>
+  </div>
+</div>
+
+<!-- SOLUCIONES -->
+<div id="m_sol" class="abs c" style="top:820px">
+  <div id="so_lab" class="label ts o0" style="font-size:31px;line-height:1.55">Esta formación<br>te ayudará a dar</div>
+  <div id="so_w0" class="big ts o0" style="font-size:150px;margin-top:30px">Soluciones</div>
+  <div id="so_w1wrap" class="o0" style="position:relative;margin-top:22px;display:flex;align-items:center;gap:26px">
+    <div class="pill" style="font-size:70px;padding:.06em .4em .1em">no</div>
+    <div style="position:relative">
+      <div class="big ts" style="font-size:130px;opacity:.92">excusas</div>
+      <div id="so_strike" style="position:absolute;left:-12px;right:-12px;top:50%;height:16px;margin-top:-10px;background:var(--vino);border:3px solid #fff;border-radius:10px;transform-origin:0 50%;transform:scaleX(0) rotate(-4deg)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- RENTABLE -->
+<div id="m_ren" class="abs c" style="top:900px">
+  <div id="re_lab" class="label ts o0">Y será</div>
+  <div id="re_pill" class="pill o0" style="font-size:118px;margin-top:30px;font-weight:900;padding:.08em .45em .12em">muy rentable</div>
+  <div id="re_ico" class="ico o0" style="width:150px;margin-top:30px">
+    <svg viewBox="0 0 120 80"><g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 70 L42 38 L64 56 L110 12"/><path d="M80 12 H110 V42"/></g></svg>
+  </div>
+</div>
+
+<!-- CTA -->
+<div id="m_cta" class="abs c" style="top:470px">
+  <div id="ct_q" class="big ts o0" style="font-size:84px;letter-spacing:-.02em;line-height:1">¿Quieres ser parte</div>
+  <div id="ct_qpill" class="pill o0" style="font-size:64px;margin-top:22px">de esta edición?</div>
+  <div id="ct_com" class="big ts o0" style="font-size:190px;margin-top:70px">Comenta</div>
+  <div id="ct_box" class="o0" style="margin-top:34px;width:860px;height:150px;background:#fff;border-radius:75px;display:flex;align-items:center;padding:0 24px;box-shadow:0 20px 50px rgba(0,0,0,.45);position:relative">
+    <div style="width:102px;height:102px;border-radius:50%;background:var(--crema);border:3px solid var(--vino);display:flex;align-items:center;justify-content:center;flex:none">
+      <svg viewBox="0 0 60 60" width="62"><circle cx="30" cy="22" r="12" fill="#6B1B28"/><path d="M8 54 C10 40 20 35 30 35 C40 35 50 40 52 54Z" fill="#6B1B28"/></svg>
+    </div>
+    <div id="ct_txt" style="flex:1;padding-left:30px;text-align:left;font-weight:900;font-size:84px;color:var(--negro);letter-spacing:-.02em;white-space:nowrap"></div>
+    <div id="ct_ph" style="position:absolute;left:156px;font-family:MS;font-weight:500;font-size:34px;color:#8b8585">Añade un comentario...</div>
+    <div id="ct_send" style="width:102px;height:102px;border-radius:50%;background:var(--vino);display:flex;align-items:center;justify-content:center;flex:none">
+      <svg viewBox="0 0 48 48" width="50"><path d="M6 24 L42 8 L32 42 L24 28 Z" fill="#fff"/><path d="M24 28 L42 8" stroke="#6B1B28" stroke-width="3"/></svg>
+    </div>
+    <div id="ct_heart" class="o0" style="position:absolute;right:-22px;top:-40px;width:96px">
+      <svg viewBox="0 0 100 92"><path d="M50 88 C20 66 4 50 4 30 C4 15 15 4 29 4 C38 4 46 9 50 17 C54 9 62 4 71 4 C85 4 96 15 96 30 C96 50 80 66 50 88Z" fill="#6B1B28" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <div id="ct_sub" class="label ts o0" style="margin-top:42px;font-size:31px;letter-spacing:.2em;line-height:1.5">y te envío toda<br>la información</div>
+  <div id="ct_logo" class="o0" style="margin-top:56px;width:470px"></div>
+  <div id="ct_at" class="label ts o0" style="margin-top:18px;font-size:27px">@daymabeauty</div>
+</div>
+
+<script>
+const LOGO_H = `__LOGO_H__`;
+const CAP = __CAPTIONS__;
+const DUR = __DUR__;
+const VO_END = 41.4;
+document.getElementById('wm').innerHTML = LOGO_H;
+document.getElementById('ct_logo').innerHTML = LOGO_H;
+document.querySelectorAll('#ct_logo path').forEach(p=>p.setAttribute('fill','#fff'));
+
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eOut = p=>1-Math.pow(1-p,3);
+const eInOut = p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const eBack = p=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)};
+const pulse = (t,tp,amp=.08,d=.28)=>{const p=(t-tp)/d;return (p<0||p>1)?1:1+amp*Math.sin(Math.PI*p)};
+
+// generic in/out animator. returns 1 if visible
+function show(el,t,s,e,o={}){
+  if(typeof el==='string') el=$(el);
+  const din=o.din??.24, dout=o.dout??.14, type=o.type??'pop', out=o.out??'fade', base=o.base??'';
+  if(t<s||t>=e){el.style.opacity=0;return 0}
+  const pi=clamp((t-s)/din), po=clamp((e-t)/dout);
+  let op=1,tr='';
+  if(type==='pop'){const k=eBack(pi);tr=`scale(${.3+.7*k})`;op=clamp(pi*3)}
+  else if(type==='up'){const k=eOut(pi);tr=`translateY(${(1-k)*70}px)`;op=clamp(pi*2)}
+  else if(type==='down'){const k=eOut(pi);tr=`translateY(${-(1-k)*70}px)`;op=clamp(pi*2)}
+  else if(type==='mask'){const k=eOut(pi);tr=`translateY(${(1-k)*105}%)`}
+  else if(type==='left'){const k=eOut(pi);tr=`translateX(${-(1-k)*140}px)`;op=clamp(pi*2)}
+  else if(type==='right'){const k=eOut(pi);tr=`translateX(${(1-k)*140}px)`;op=clamp(pi*2)}
+  else if(type==='zoom'){const k=eOut(pi);tr=`scale(${1.7-.7*k})`;op=clamp(pi*2.5)}
+  else if(type==='fade'){op=eOut(pi)}
+  else if(type==='settle'){const k=eOut(pi);tr=`scale(${1.12-.12*k})`}
+  else if(type==='track'){const k=eOut(pi);op=k;el.style.letterSpacing=(.3+.5*(1-k))+'em'}
+  if(po<1){const k=1-po;
+    if(out==='fade')op*=po;
+    else if(out==='up'){tr+=` translateY(${-k*80}px)`;op*=po}
+    else if(out==='zoom'){tr+=` scale(${1+k*.5})`;op*=po}
+    else if(out==='left'){tr+=` translateX(${-k*200}px)`;op*=po}
+  }
+  const sc=o.scale?` scale(${o.scale})`:'';
+  el.style.opacity=op; el.style.transform=`${base} ${tr}${sc}`;
+  return 1;
+}
+
+// ---------- captions ----------
+const capEl=$('cap');
+let capIdx=-1;
+function renderCaptions(t){
+  let idx=CAP.findIndex(c=>t>=c.s&&t<c.e);
+  if(idx!==capIdx){
+    capEl.innerHTML='';
+    if(idx>=0) for(const w of CAP[idx].w){
+      const d=document.createElement('div');d.className='w'+(w.k?' k':'');d.textContent=w.t;capEl.appendChild(d);
+    }
+    capIdx=idx;
+  }
+  if(idx<0) return 0;
+  const c=CAP[idx]; const kids=capEl.children;
+  c.w.forEach((w,i)=>{
+    const el=kids[i]; const st=w.s-.03;
+    if(t<st){el.style.opacity=0;return}
+    const p=clamp((t-st)/.2), k=eBack(p);
+    const rot=w.k?(i%2?2.5:-2.5):0;
+    el.style.opacity=clamp(p*4);
+    el.style.transform=`translateY(${(1-k)*26}px) scale(${(.55+.45*k)*pulse(t,w.s+.12,w.k?.07:0,.3)}) rotate(${rot}deg)`;
+  });
+  return 1;
+}
+
+// ---------- steps rows ----------
+const STEPS=[['01','Teoría',13.62],['02','Práctica',14.3],['03','En prótesis',15.95],['04','En modelos reales',17.3]];
+const stRows=$('st_rows');
+STEPS.forEach(([n,txt],i)=>{
+  const r=document.createElement('div');r.id='st_r'+i;r.className='o0';
+  r.style.cssText='display:flex;align-items:center;gap:30px;height:116px;position:relative';
+  r.innerHTML=`<div style="width:80px;height:80px;border-radius:50%;background:var(--vino);border:4px solid #fff;box-shadow:0 0 0 3px var(--vino);color:#fff;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center;flex:none">${n}</div>
+  <div class="big" style="font-size:60px;letter-spacing:-.025em;white-space:nowrap">${txt}</div>`;
+  stRows.appendChild(r);
+});
+// ---------- tech rows ----------
+const TECH=[['Hair Strokes',19.8],['Powder Brows',20.68],['Nano Brows',21.56],['Microblading',22.06]];
+const teRows=$('te_rows');
+TECH.forEach(([txt],i)=>{
+  const r=document.createElement('div');r.id='te_r'+i;r.className='o0';
+  r.style.cssText='display:flex;align-items:center;gap:24px;height:92px';
+  r.innerHTML=`<div style="width:60px;height:60px;border-radius:16px;background:var(--vino);display:flex;align-items:center;justify-content:center;flex:none">
+   <svg viewBox="0 0 40 40" width="40"><path id="te_ck${i}" d="M9 21 L17 29 L32 12" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/></svg></div>
+   <div class="big" style="font-size:62px;letter-spacing:-.025em">${txt}</div>`;
+  teRows.appendChild(r);
+});
+const star=document.createElement('div');star.id='te_star';star.className='o0';
+star.style.cssText='margin:18px 0 8px;background:var(--vino);color:#fff;border-radius:24px;padding:22px 26px 20px;display:flex;align-items:center;gap:22px;border:4px solid #fff;box-shadow:0 0 0 3px var(--vino),0 14px 30px rgba(107,27,40,.35)';
+star.innerHTML=`<svg viewBox="0 0 40 40" width="64" style="flex:none"><path d="M20 3 L25 15 L38 16 L28 25 L31 38 L20 31 L9 38 L12 25 L2 16 L15 15 Z" fill="#fff"/></svg>
+ <div><div class="big" style="font-size:56px;letter-spacing:-.025em;white-space:nowrap">Método True Brows</div>
+ <div id="te_starsub" class="label" style="font-size:24px;letter-spacing:.26em;margin-top:8px;opacity:0">Mi método propio</div></div>`;
+teRows.appendChild(star);
+
+// ---------- main render ----------
+window.render = function(t){
+  // progress bar + watermark
+  $('barf').style.width=(clamp(t/VO_END)*100)+'%';
+  show('wm',t,3.3,38.3,{type:'fade',din:.4,dout:.3});
+
+  // shade levels
+  const shadeKeys=[[0,.62],[3.05,.62],[3.3,0],[6.6,0],[6.8,.62],[8.7,.62],[8.9,0],[10.6,0],[10.8,.62],[13.15,.62],[13.4,.38],[18.15,.38],[18.35,.25],[24.7,.25],[24.9,0],[27.1,0],[27.3,.66],[31.4,.66],[31.6,0],[36.6,0],[36.9,.72],[41.3,.72],[41.9,.9],[99,.9]];
+  let sh=0; for(let i=0;i<shadeKeys.length-1;i++){const [a,va]=shadeKeys[i],[b,vb]=shadeKeys[i+1]; if(t>=a&&t<b){sh=va+(vb-va)*eInOut((t-a)/(b-a));break}}
+  $('shade').style.opacity=sh;
+  const capOn=renderCaptions(t);
+  $('capshade').style.opacity=capOn?1:0;
+
+  // HOOK 0 - 3.27
+  const hookOut=3.12, hookEnd=3.27;
+  show('h_pill',t,0,hookEnd,{type:'settle',din:.45,out:'fade',dout:.12});
+  show('h_true',t,0,hookEnd,{type:'settle',din:.45,out:'fade',dout:.12,scale:pulse(t,1.36,.07,.3)});
+  show('h_brows',t,0,hookEnd,{type:'settle',din:.45,out:'fade',dout:.12,scale:pulse(t,1.52,.07,.3)});
+  if(t<hookEnd){const p=eOut(clamp((t-.25)/.45));$('h_line').style.transform=`scaleX(${p})`;$('h_line').style.opacity=clamp((hookEnd-t)/.15)}else $('h_line').style.opacity=0;
+  show('h_sub',t,1.86,hookEnd,{type:'track',din:.5,out:'fade',dout:.12});
+
+  // PARA TI 6.72 - 8.78
+  show('ti_w0',t,6.70,8.78,{type:'pop',out:'up'});
+  show('ti_w1',t,6.86,8.78,{type:'pop',out:'up'});
+  show('ti_w2',t,7.10,8.78,{type:'pop',out:'up',scale:pulse(t,7.2,.08)});
+  show('ti_pill',t,7.30,8.78,{type:'pop',out:'up',base:'rotate(-2.5deg)',scale:pulse(t,7.62,.07,.3)});
+  show('ti_sub',t,8.04,8.78,{type:'track',din:.4,out:'up'});
+
+  // KIT 10.7 - 13.25
+  show('kit_lab',t,10.70,13.22,{type:'track',din:.4,out:'up'});
+  show('kit_ico',t,11.30,13.22,{type:'pop',out:'up',base:`rotate(${-8+8*eOut(clamp((t-11.3)/.4))}deg)`});
+  show('kit_w0',t,11.34,13.22,{type:'pop',out:'up'});
+  show('kit_w1',t,11.50,13.22,{type:'pop',out:'up',scale:pulse(t,11.62,.06)});
+  show('kit_pill',t,11.98,13.22,{type:'pop',out:'up',base:'rotate(-2deg)'});
+
+  // STEPS 13.3 - 18.2
+  show('st_card',t,13.30,18.12,{type:'up',din:.32,out:'left',dout:.16});
+  STEPS.forEach(([n,txt,ts],i)=>{show('st_r'+i,t,ts,18.12,{type:'left',din:.28,out:'none',scale:pulse(t,ts+.1,.04)})});
+  { // track line grows with rows
+    const lastOn=STEPS.reduce((m,s,i)=>t>=s[2]?i:m,-1);
+    let h=0; if(lastOn>0){const s=STEPS[lastOn][2];h=(lastOn-1)*116+116*eOut(clamp((t-s)/.3))}
+    $('st_track').style.height=h+'px';
+  }
+
+  // grow cards with their rows
+  { let h=0; STEPS.forEach(s=>{h+=116*eOut(clamp((t-s[2]+.02)/.26))}); $('st_rows').style.height=h+'px';
+    let h2=0; TECH.forEach(s=>{h2+=92*eOut(clamp((t-s[1]+.02)/.24))}); h2+=152*eOut(clamp((t-23.24)/.28)); $('te_rows').style.height=h2+'px'; }
+  // TECH 18.3 - 24.75
+  show('te_card',t,18.28,24.72,{type:'up',din:.32,out:'left',dout:.16});
+  TECH.forEach(([txt,ts],i)=>{
+    show('te_r'+i,t,ts,24.72,{type:'left',din:.26,out:'none',scale:pulse(t,ts+.08,.05)});
+    $('te_ck'+i).setAttribute('stroke-dashoffset',40*(1-eOut(clamp((t-ts-.12)/.22))));
+  });
+  show('te_star',t,23.26,24.72,{type:'pop',out:'none',din:.3,scale:pulse(t,24.2,.05,.35)});
+  $('te_starsub').style.opacity=clamp((t-23.7)/.25);
+
+  // HEART on "te amen"
+  show('heart',t,26.74,27.16,{type:'pop',din:.22,dout:.1,base:`translateY(${-Math.max(0,t-26.74)*60}px) rotate(-8deg)`});
+
+  // SOLUCIONES 27.2 - 30.32
+  show('so_lab',t,27.22,30.3,{type:'track',din:.4,out:'zoom'});
+  show('so_w0',t,28.52,30.3,{type:'zoom',din:.26,out:'zoom',scale:pulse(t,28.7,.05)});
+  show('so_w1wrap',t,29.78,30.3,{type:'pop',out:'zoom'});
+  $('so_strike').style.transform=`rotate(-4deg) scaleX(${eOut(clamp((t-29.98)/.2))})`;
+
+  // RENTABLE 30.38 - 31.5
+  show('re_lab',t,30.38,31.48,{type:'track',din:.3,out:'up'});
+  show('re_pill',t,30.74,31.48,{type:'pop',out:'up',base:'rotate(-3deg)',scale:pulse(t,30.96,.08)});
+  show('re_ico',t,30.86,31.48,{type:'pop',out:'up'});
+
+  // WARN -> CHECK 33.36 - 36.7
+  if(show('warn',t,33.34,36.7,{type:'pop',dout:.12})){
+    const shake=(tp)=>{const p=(t-tp)/.35;return (p<0||p>1)?0:Math.sin(p*Math.PI*6)*(1-p)*10};
+    const flip=clamp((t-35.38)/.2);
+    const sx=Math.abs(Math.cos(flip*Math.PI));
+    $('warn_a').style.opacity=flip<.5?1:0; $('warn_b').style.opacity=flip>=.5?1:0;
+    $('warn').style.transform+=` rotate(${shake(33.44)+shake(34.4)}deg) scaleX(${sx})`;
+  }
+
+  // CTA 36.72 →
+  const END=DUR+1;
+  show('ct_q',t,36.72,END,{type:'up',din:.3});
+  show('ct_qpill',t,37.36,END,{type:'pop',base:'rotate(-2deg)'});
+  show('ct_com',t,38.44,END,{type:'zoom',din:.26,scale:pulse(t,38.62,.06)*pulse(t,41.5,.06,.4)});
+  show('ct_box',t,38.82,END,{type:'up',din:.3,scale:pulse(t,39.72,.04)});
+  { const n=clamp(Math.floor((t-39.26)/.055)+1,0,6); const typed='QUIERO'.slice(0,n);
+    const caret=(t<39.75&&Math.floor(t*3.2)%2===0)?'<span style="color:#6B1B28;font-weight:400">|</span>':'';
+    $('ct_txt').innerHTML=typed+caret; $('ct_ph').style.opacity=n>0?0:1;
+    const sendP=pulse(t,39.7,.25,.3); $('ct_send').style.transform=`scale(${sendP})`;
+  }
+  show('ct_heart',t,39.78,END,{type:'pop',din:.3,base:'rotate(12deg)'});
+  show('ct_sub',t,39.62,END,{type:'track',din:.45});
+  show('ct_logo',t,40.5,END,{type:'up',din:.45});
+  show('ct_at',t,40.75,END,{type:'track',din:.45});
+};
+window.render(0);
+</script>
+</body>
+</html>
