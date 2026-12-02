@@ -24,3 +24,18 @@ python3 composite.py video_original.mov ov mix_music.wav reel_final.mp4
 ```
 
 Los textos y tiempos de cada momento están en `window.render` dentro de `overlay.html`.
+
+## Versión 3 (`v4/`): reestructurada para vender, sin efectos excesivos
+
+- **Gancho:** abre con "Si te da miedo cometer algún error con tu cliente, lo evitaremos antes de que pase"
+  sobre un montaje de los mejores resultados; el texto "¿Te da miedo equivocarte con tu clienta?" está desde el primer cuadro.
+- Luego el resto en su orden; la voz se une en "…contigo. Así que | si quieres ser parte…" (verificado con transcripción).
+- Subtítulos por frase (sin rebotes), solo dos tarjetas (pasos y técnicas), sin destellos ni zooms bruscos.
+- Música suave: la percusión entra con el título; solo clics de tecleo en "QUIERO" y ticks muy suaves en la lista.
+
+```bash
+python3 v4/build_v4.py video_original.mov salida/      # corte base, voz reensamblada y timeline.json
+python3 v4/audio_v4.py salida/vo.wav salida/timeline.json
+node v4/render_v4.js salida/timeline.json salida/ov
+python3 v4/composite_v4.py salida/base_cut.mp4 salida/ov mix_music.wav reel.mp4 salida/timeline.json
+```
