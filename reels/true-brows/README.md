@@ -57,6 +57,7 @@ La voz en off se ecualiza y el sonido directo se iguala en volumen para que no s
 
 Gráficos: subtítulos por frase con palabra clave, tarjetas "No es solo", "Necesitas comprender", título True Brows,
 "True Brows te ayudará a", el llamado a profesionales con etiquetas (cejas · pestañas · cosmetóloga) y el CTA "Comenta QUIERO".
+Sin logo de DBÚ Academy (a pedido): solo @daymabeauty en la tarjeta final.
 
 ```bash
 python3 v5/build_v5.py video_nuevo.mov A salida_A/     # o B

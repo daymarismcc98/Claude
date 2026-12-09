@@ -5,8 +5,7 @@ const DIR = __dirname, FPS = 30;
 const tl = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const out = process.argv[3]; const times = process.argv[4] ? process.argv[4].split(',').map(Number) : null;
 fs.mkdirSync(out, { recursive: true });
-const logo = fs.readFileSync(path.join(DIR, '../brand/logo_horiz.svg'), 'utf8').replace('<path', '<path fill="#fff"');
-const html = fs.readFileSync(path.join(DIR, 'overlay_v5.html'), 'utf8').replace('__LOGO_H__', logo).replace('__TIMELINE__', JSON.stringify(tl));
+const html = fs.readFileSync(path.join(DIR, 'overlay_v5.html'), 'utf8').replace('__TIMELINE__', JSON.stringify(tl));
 const built = path.join(DIR, 'overlay_v5_built_' + tl.version + '.html'); fs.writeFileSync(built, html);
 (async () => {
   const browser = await chromium.launch();

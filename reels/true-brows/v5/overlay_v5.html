@@ -23,7 +23,6 @@ body{position:relative;font-family:IT,sans-serif;color:#fff;-webkit-font-smoothi
 .card{background:var(--crema);color:var(--negro);border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .chip{display:inline-block;background:var(--crema);color:var(--vino);border-radius:999px;font-weight:900;font-size:38px;
   text-transform:uppercase;letter-spacing:-.01em;padding:10px 26px 11px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-#wm{position:absolute;top:196px;left:430px;width:220px;opacity:0}
 #shadeLow{position:absolute;left:0;top:960px;width:1080px;height:760px;opacity:0;
   background:linear-gradient(180deg,rgba(10,6,7,0) 0%,rgba(10,6,7,.55) 38%,rgba(10,6,7,.55) 70%,rgba(10,6,7,0) 100%)}
 #shadeBand{position:absolute;left:0;top:520px;width:1080px;height:700px;opacity:0;
@@ -42,7 +41,6 @@ body{position:relative;font-family:IT,sans-serif;color:#fff;-webkit-font-smoothi
 <div id="shadeMid"></div>
 <div id="shadeBand"></div>
 <div id="shadeLow"></div>
-<div id="wm"></div>
 
 <!-- GANCHO A: casos como estos -->
 <div id="hookA" class="abs c" style="top:690px">
@@ -114,17 +112,13 @@ body{position:relative;font-family:IT,sans-serif;color:#fff;-webkit-font-smoothi
   </div>
   <div id="ct_sub" class="label ts o0" style="margin-top:28px;font-size:23px;letter-spacing:.2em;line-height:1.55">y te daré toda<br>la información</div>
 </div>
-<div id="endc" class="abs c" style="top:700px">
-  <div id="ct_logo" class="o0" style="width:380px"></div>
-  <div id="ct_at" class="label ts o0" style="margin-top:16px;font-size:22px">@daymabeauty</div>
+<div id="endc" class="abs c" style="top:820px">
+  <div id="ct_at" class="label ts o0" style="font-size:28px">@daymabeauty</div>
 </div>
 
 <script>
-const LOGO_H = `__LOGO_H__`;
 const TL = __TIMELINE__;
 const V = TL.version, DUR = TL.dur, VEND = TL.vid_end, B0 = TL.body_start;
-document.getElementById('wm').innerHTML = LOGO_H;
-document.getElementById('ct_logo').innerHTML = LOGO_H;
 const $ = id => document.getElementById(id);
 const S = i => TL.words[i].s, E = i => TL.words[i].e;
 const HS = i => TL.hook[i].s;
@@ -235,9 +229,6 @@ function rowsAnim(box,pre,items,win,h,t,icon){
 window.render=function(t){
   const capOn=renderCaptions(t);
 
-  // marca de agua (no en gancho ni CTA)
-  show('wm',t,B0+.3,CTA_S,{din:.5,dout:.3,dy:0});
-
   // sombras
   const inCL = t>=W_CL[0]&&t<W_CL[1]+.2, inTI = t>=W_TI[0]&&t<W_TI[1]+.2, inCTA = t>=CTA_S;
   let low = capOn ? .85 : 0;
@@ -292,8 +283,7 @@ window.render=function(t){
     const caret=(t<t0+.5&&t>CTA_S+.15&&Math.floor(t*3)%2===0)?'<span style="color:#6B1B28;font-weight:400">|</span>':'';
     $('ct_txt').innerHTML='QUIERO'.slice(0,n)+caret; $('ct_ph').style.opacity=n>0?0:1; }
   show('ct_sub',t,S(164)-.05,END,{din:.45,dy:12});
-  show('ct_logo',t,VEND+.05,END,{din:.5,dy:14});
-  show('ct_at',t,VEND+.3,END,{din:.5,dy:10});
+  show('ct_at',t,VEND+.05,END,{din:.5,dy:10});
 };
 window.render(0);
 </script>
