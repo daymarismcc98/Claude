@@ -23,24 +23,18 @@ body{position:relative;font-family:IT,sans-serif;color:#fff;-webkit-font-smoothi
 .card{background:var(--crema);color:var(--negro);border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .chip{display:inline-block;background:var(--crema);color:var(--vino);border-radius:999px;font-weight:900;font-size:38px;
   text-transform:uppercase;letter-spacing:-.01em;padding:10px 26px 11px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-#shadeLow{position:absolute;left:0;top:960px;width:1080px;height:760px;opacity:0;
-  background:linear-gradient(180deg,rgba(10,6,7,0) 0%,rgba(10,6,7,.55) 38%,rgba(10,6,7,.55) 70%,rgba(10,6,7,0) 100%)}
-#shadeBand{position:absolute;left:0;top:520px;width:1080px;height:700px;opacity:0;
-  background:linear-gradient(180deg,rgba(10,6,7,0) 0%,rgba(10,6,7,.5) 30%,rgba(10,6,7,.5) 70%,rgba(10,6,7,0) 100%)}
-#shadeMid{position:absolute;inset:0;opacity:0;
-  background:linear-gradient(180deg,rgba(10,6,7,.15) 0%,rgba(10,6,7,.55) 35%,rgba(10,6,7,.6) 65%,rgba(10,6,7,.25) 100%)}
-#cap{position:absolute;left:110px;width:860px;top:1250px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}
+#shade{position:absolute;left:0;width:1080px;opacity:0}
+#cap{position:absolute;left:110px;width:860px;top:1250px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px}
 .w{display:inline-block;font-weight:800;font-size:52px;line-height:1.14;letter-spacing:-.01em;text-transform:uppercase;
   text-shadow:0 3px 0 rgba(0,0,0,.22),0 0 18px rgba(0,0,0,.55)}
 .k{display:inline-flex;gap:14px;background:var(--vino);border:3px solid #fff;border-radius:12px;padding:0 .22em;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .k .w{text-shadow:none}
+.ck{width:54px;height:54px;border-radius:50%;background:var(--crema);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.3)}
 .rows{position:relative;overflow:hidden;height:0;padding:0 6px;margin:0 -6px}
 </style>
 </head>
 <body>
-<div id="shadeMid"></div>
-<div id="shadeBand"></div>
-<div id="shadeLow"></div>
+<div id="shade"></div>
 
 <!-- GANCHO A: casos como estos -->
 <div id="hookA" class="abs c" style="top:690px">
@@ -52,11 +46,11 @@ body{position:relative;font-family:IT,sans-serif;color:#fff;-webkit-font-smoothi
   <div id="ha_3" class="big ts o0" style="font-size:62px;margin-top:18px">a mi estudio</div>
 </div>
 
-<!-- LLAMADO A PROFESIONALES (gancho B / cierre A) -->
-<div id="callout" class="abs c" style="top:1110px">
+<!-- LLAMADO A PROFESIONALES (gancho B / cierre A): siempre debajo del mentón -->
+<div id="callout" class="abs c" style="top:1160px">
   <div id="cl_lab" class="label ts o0" style="font-size:24px">Esto es para ti</div>
-  <div id="cl_big" class="big ts o0" style="font-size:80px;margin-top:16px;line-height:1">¿Ya trabajas<br>en belleza?</div>
-  <div id="cl_chips" style="display:flex;gap:14px;margin-top:26px">
+  <div id="cl_big" class="big ts o0" style="font-size:76px;margin-top:14px;line-height:1">¿Ya trabajas<br>en belleza?</div>
+  <div id="cl_chips" style="display:flex;gap:14px;margin-top:22px">
     <div id="cl_c0" class="chip o0">Cejas</div><div id="cl_c1" class="chip o0">Pestañas</div><div id="cl_c2" class="chip o0">Cosmetóloga</div>
   </div>
 </div>
@@ -64,56 +58,38 @@ body{position:relative;font-family:IT,sans-serif;color:#fff;-webkit-font-smoothi
 <!-- SUBTITULOS -->
 <div id="cap"></div>
 
-<!-- NO ES SOLO -->
-<div id="m_no" class="abs" style="top:740px;left:170px;width:740px">
-  <div id="no_card" class="card o0" style="padding:34px 42px 30px">
+<!-- NO ES SOLO (abajo: en esas tomas no hay caras en la parte baja) -->
+<div id="m_no" class="abs" style="top:1140px;left:170px;width:740px">
+  <div id="no_card" class="card o0" style="padding:30px 42px 26px">
     <div class="label" style="color:var(--vino);font-size:20px;letter-spacing:.26em">Aprender micropigmentación</div>
-    <div class="big" style="font-size:66px;margin-top:10px">No es solo</div>
-    <div id="no_rows" class="rows" style="margin-top:14px"></div>
+    <div class="big" style="font-size:62px;margin-top:10px">No es solo</div>
+    <div id="no_rows" class="rows" style="margin-top:12px"></div>
   </div>
 </div>
 
-<!-- NECESITAS COMPRENDER -->
-<div id="m_ne" class="abs" style="top:640px;left:170px;width:740px">
-  <div id="ne_card" class="card o0" style="padding:32px 40px 30px">
-    <div class="label" style="color:var(--vino);font-size:20px;letter-spacing:.26em">Necesitas comprender</div>
-    <div id="ne_rows" class="rows" style="margin-top:14px"></div>
-  </div>
-</div>
-
-<!-- TITULO -->
-<div id="title" class="abs c" style="top:930px">
-  <div id="ti_pill" class="pill o0" style="font-family:MS;font-weight:600;font-size:24px;letter-spacing:.32em;padding:.45em .7em .45em 1.02em;border-width:2px">Formación integral</div>
+<!-- TITULO (abajo, sobre las manos de la modelo) -->
+<div id="title" class="abs c" style="top:1150px">
+  <div id="ti_pill" class="pill o0" style="font-family:MS;font-weight:600;font-size:22px;letter-spacing:.32em;padding:.45em .7em .45em 1.02em;border-width:2px">Formación integral</div>
+  <div id="ti_name" class="big ts o0" style="font-size:128px;margin-top:20px;line-height:.92;white-space:nowrap">True Brows</div>
+  <div id="ti_line" style="width:340px;height:9px;background:var(--vino);border:2px solid #fff;border-radius:6px;margin-top:18px;transform:scaleX(0)"></div>
   <div id="ti_sub" class="label ts o0" style="margin-top:20px">Micropigmentación de cejas</div>
-  <div id="ti_name" class="big ts o0" style="font-size:140px;margin-top:26px;line-height:.9">True<br>Brows</div>
-  <div id="ti_line" style="width:360px;height:9px;background:var(--vino);border:2px solid #fff;border-radius:6px;margin-top:22px;transform:scaleX(0)"></div>
 </div>
 
-<!-- BENEFICIOS -->
-<div id="m_be" class="abs" style="top:690px;left:110px;width:860px">
-  <div id="be_card" class="card o0" style="padding:32px 40px 30px">
-    <div class="label" style="color:var(--vino);font-size:20px;letter-spacing:.26em">True Brows te ayudará a</div>
-    <div id="be_rows" class="rows" style="margin-top:14px"></div>
-  </div>
-</div>
-
-<!-- CTA -->
-<div id="cta" class="abs c" style="top:1100px">
-  <div id="ct_com" class="big ts o0" style="font-size:100px">Comenta</div>
-  <div id="ct_box" class="o0" style="margin-top:22px;width:620px;height:104px;background:#fff;border-radius:52px;display:flex;align-items:center;padding:0 12px;box-shadow:0 16px 40px rgba(0,0,0,.4);position:relative">
-    <div style="width:80px;height:80px;border-radius:50%;background:var(--crema);border:3px solid var(--vino);display:flex;align-items:center;justify-content:center;flex:none">
-      <svg viewBox="0 0 60 60" width="46"><circle cx="30" cy="22" r="12" fill="#6B1B28"/><path d="M8 54 C10 40 20 35 30 35 C40 35 50 40 52 54Z" fill="#6B1B28"/></svg>
+<!-- CTA (debajo del mentón) -->
+<div id="cta" class="abs c" style="top:1150px">
+  <div id="ct_com" class="big ts o0" style="font-size:92px">Comenta</div>
+  <div id="ct_box" class="o0" style="margin-top:18px;width:600px;height:100px;background:#fff;border-radius:50px;display:flex;align-items:center;padding:0 11px;box-shadow:0 16px 40px rgba(0,0,0,.4);position:relative">
+    <div style="width:78px;height:78px;border-radius:50%;background:var(--crema);border:3px solid var(--vino);display:flex;align-items:center;justify-content:center;flex:none">
+      <svg viewBox="0 0 60 60" width="44"><circle cx="30" cy="22" r="12" fill="#6B1B28"/><path d="M8 54 C10 40 20 35 30 35 C40 35 50 40 52 54Z" fill="#6B1B28"/></svg>
     </div>
-    <div id="ct_txt" style="flex:1;padding-left:22px;text-align:left;font-weight:900;font-size:56px;color:var(--negro);letter-spacing:-.02em;white-space:nowrap"></div>
-    <div id="ct_ph" style="position:absolute;left:116px;font-family:MS;font-weight:500;font-size:26px;color:#8b8585">Añade un comentario...</div>
-    <div id="ct_send" style="width:80px;height:80px;border-radius:50%;background:var(--vino);display:flex;align-items:center;justify-content:center;flex:none">
-      <svg viewBox="0 0 48 48" width="36"><path d="M6 24 L42 8 L32 42 L24 28 Z" fill="#fff"/><path d="M24 28 L42 8" stroke="#6B1B28" stroke-width="3"/></svg>
+    <div id="ct_txt" style="flex:1;padding-left:22px;text-align:left;font-weight:900;font-size:54px;color:var(--negro);letter-spacing:-.02em;white-space:nowrap"></div>
+    <div id="ct_ph" style="position:absolute;left:112px;font-family:MS;font-weight:500;font-size:25px;color:#8b8585">Añade un comentario...</div>
+    <div id="ct_send" style="width:78px;height:78px;border-radius:50%;background:var(--vino);display:flex;align-items:center;justify-content:center;flex:none">
+      <svg viewBox="0 0 48 48" width="34"><path d="M6 24 L42 8 L32 42 L24 28 Z" fill="#fff"/><path d="M24 28 L42 8" stroke="#6B1B28" stroke-width="3"/></svg>
     </div>
   </div>
-  <div id="ct_sub" class="label ts o0" style="margin-top:28px;font-size:23px;letter-spacing:.2em;line-height:1.55">y te daré toda<br>la información</div>
-</div>
-<div id="endc" class="abs c" style="top:820px">
-  <div id="ct_at" class="label ts o0" style="font-size:28px">@daymabeauty</div>
+  <div id="ct_sub" class="label ts o0" style="margin-top:22px;font-size:22px;letter-spacing:.2em;line-height:1.5">y te daré toda la información</div>
+  <div id="ct_at" class="label ts o0" style="margin-top:14px;font-size:24px">@daymabeauty</div>
 </div>
 
 <script>
@@ -135,8 +111,6 @@ function show(el,t,s,e,o={}){
   el.style.transform=`${base} translate(${(1-k)*dx}px,${(1-k)*dy}px)`;
   return 1;
 }
-
-// texto a mostrar ("micro" + "pigmentación" -> una sola palabra)
 function disp(i){
   const w=TL.words[i].t.replace(/[.,"]/g,'');
   if(w.toLowerCase()==='micro') return 'MICROPIGMENTACIÓN';
@@ -144,31 +118,61 @@ function disp(i){
   return w.toUpperCase();
 }
 
+// ---------- caras por toma (tiempo de la fuente, franjas verticales en px de 1080x1920) ----------
+// anotadas a mano toma por toma; las tomas muy cerradas (cara/ceja en todo el cuadro) no se listan.
+const FACES=[[0,.5,[[450,1000]]],[.5,1.667,[[50,450],[1100,1500]]],[1.667,3.4,[[100,550],[1050,1500]]],
+ [3.4,5.067,[[100,600]]],[5.067,5.767,[[200,650]]],[5.767,6.933,[[600,1450]]],[6.933,8.333,[[0,300]]],
+ [9.433,10.367,[[550,1050]]],[14.4,15.8,[[0,900]]],[15.8,16.467,[[150,550],[1050,1650]]],
+ [18.067,18.633,[[0,300],[900,1500]]],[28.367,29.833,[[750,1080],[1250,1500]]],[31.533,33.133,[[830,1010]]],
+ [33.133,33.7,[[0,550],[1500,1800]]],[33.7,34.4,[[300,550],[850,1150],[1300,1600]]],[34.4,35.833,[[0,350]]],
+ [35.833,36.367,[[250,1110]]],[36.367,37.5,[[250,650]]],[37.5,38.7,[[640,1180]]],[38.7,39.433,[[450,700]]],
+ [39.433,40.433,[[800,1150],[1250,1450]]],[40.433,40.867,[[0,550],[1550,1800]]],[40.867,41.9,[[150,600],[1100,1600]]],
+ [41.9,42.267,[[1000,1200],[1250,1500]]],[42.267,43.967,[[0,600],[1300,1900]]],[43.967,44.767,[[250,600],[1250,1500]]],
+ [44.767,45.733,[[150,460]]],[45.733,46.567,[[350,820],[850,1020]]],[46.567,60,[[520,1060]]]];
+function srcAt(t){ for(const [a,b,s0,sp] of TL.vmap) if(t>=a&&t<b) return s0+(t-a)*sp; return null }
+function facesBetween(t0,t1){ const out=[]; for(let t=t0;t<=t1;t+=1/15){ const s=srcAt(t); if(s==null) continue;
+  for(const [a,b,bands] of FACES) if(s>=a&&s<b) out.push(...bands) } return out }
+function overlap(y0,y1,bands,m=30){ let o=0; for(const [a,b] of bands) o+=Math.max(0,Math.min(y1+m,b)-Math.max(y0-m,a)); return o }
+const CAND=[1250,1370,1130,990,850,710,570,430,300];
+function placeY(t0,t1,h){
+  const bands=facesBetween(t0,t1); let best=CAND[0], bo=1e9;
+  for(const y of CAND){ if(y+h>1520) continue; const o=overlap(y,y+h,bands); if(o===0) return y; if(o<bo){bo=o;best=y} }
+  return best;
+}
+
 // ---------- ventanas ----------
-const W_NO=[S(22)-.06, S(40)-.1], W_NE=[S(40)-.06, S(62)-.1];
-const W_TI=[S(105)-.06, S(117)-.08];
+function cutAfter(t,within=.3){ const c=TL.cuts.find(x=>x>=t&&x<=t+within); return c??t }
+const W_NO=[cutAfter(S(22)-.06), S(40)-.1];
+const W_TI=[S(110)-.06, S(119)-.1];
 const CTA_S=S(160)-.06;
-const W_BE=[S(115)-.06, V==='A' ? S(145)-.12 : CTA_S-.04];
 const W_CL = V==='A' ? [S(145)-.08, CTA_S-.04] : [-1, B0-.08];
 const HOOK_A_END = B0-.1;
 
-// ---------- subtítulos por frase ----------
+// ---------- subtítulos por frase: [primera, última, clave, con check] ----------
 let PHR=[[0,4,[3]],[5,12,[7]],[13,18,[16]],[19,21,[20,21]],
-         [62,65,[65]],[66,70,[67]],[71,74,[74]],[75,80,[]],
-         [81,86,[83]],[87,94,[89,90,91]],[95,99,[97]],[100,104,[103,104]]];
+  [40,43,[43]],[44,47,[45,47]],[48,53,[49,51]],[54,58,[58]],[59,61,[]],
+  [62,65,[65]],[66,70,[67]],[71,74,[74]],[75,80,[]],
+  [81,86,[83]],[87,94,[89,90,91]],[95,99,[97]],[100,104,[103,104]],[105,109,[109]],
+  [119,125,[120,121],1],[126,130,[127,128],1],[131,134,[131],1],[135,141,[140,141],1],[142,144,[143,144],1]];
 if(V==='A') PHR=PHR.filter(p=>p[0]!==87);
-const LIMS=[W_NO[0],W_NE[0],W_TI[0],W_BE[0],W_CL[0],CTA_S];
-const CHUNKS=PHR.map(([a,b,ks],j)=>{
+const LIMS=[W_NO[0],W_TI[0],W_CL[0],CTA_S];
+const CHUNKS=PHR.map(([a,b,ks,ck],j)=>{
   const nextS = j+1<PHR.length ? S(PHR[j+1][0]) : 99;
   const lim = LIMS.filter(x=>x>S(a)).reduce((m,x)=>Math.min(m,x),99);
-  return {a,b,ks,s:S(a)-.06,e:Math.min(nextS-.03,E(b)+.4,lim)};
+  const s=S(a)-.06, e=Math.min(nextS-.03,E(b)+.4,lim);
+  let n=0; for(let i=a;i<=b;i++) n+=disp(i).length+1;
+  const lines=Math.ceil((n+(ck?3:0))/25), h=lines*62+10;
+  return {a,b,ks,ck,s,e,h,y:placeY(s,e,h)};
 });
 const capEl=$('cap'); let capIdx=-1, capWords=[];
+const CKSVG='<div class="ck"><svg viewBox="0 0 40 40" width="32"><path d="M9 21 L17 29 L32 12" fill="none" stroke="#6B1B28" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
 function renderCaptions(t){
   const idx=CHUNKS.findIndex(c=>t>=c.s&&t<c.e);
   if(idx!==capIdx){
     capEl.innerHTML=''; capWords=[];
     if(idx>=0){ const c=CHUNKS[idx]; let grp=null;
+      capEl.style.top=c.y+'px';
+      if(c.ck){ const d=document.createElement('div'); d.innerHTML=CKSVG; capEl.appendChild(d.firstChild) }
       for(let i=c.a;i<=c.b;i++){
         const txt=disp(i); if(!txt) continue;
         const d=document.createElement('div'); d.className='w'; d.textContent=txt; capWords.push([i,d]);
@@ -178,69 +182,51 @@ function renderCaptions(t){
     }
     capIdx=idx;
   }
-  if(idx<0){capEl.style.opacity=0;return 0}
+  if(idx<0){capEl.style.opacity=0;return null}
   const c=CHUNKS[idx], k=eOut(clamp((t-c.s)/.16)), ko=clamp((c.e-t)/.08);
   capEl.style.opacity=k*ko; capEl.style.transform=`translateY(${(1-k)*12}px)`;
   for(const [i,d] of capWords){ const on = t>=S(i)-.04;
     if(d.parentNode.classList.contains('k')){ d.style.opacity=1; if(d===d.parentNode.firstChild) d.parentNode.style.opacity = on?1:.55 }
     else d.style.opacity = on ? 1 : .42 }
-  return 1;
+  return {y0:c.y, y1:c.y+capEl.offsetHeight, a:k*ko};
 }
 
-// ---------- filas de tarjetas ----------
-const ICON_CK=(id)=>`<div style="width:48px;height:48px;border-radius:12px;background:var(--vino);display:flex;align-items:center;justify-content:center;flex:none">
-  <svg viewBox="0 0 40 40" width="31"><path id="${id}" d="M9 21 L17 29 L32 12" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/></svg></div>`;
-const ICON_X=(id)=>`<div style="width:48px;height:48px;border-radius:50%;background:#d9d2c8;display:flex;align-items:center;justify-content:center;flex:none">
-  <svg viewBox="0 0 40 40" width="26"><path id="${id}" d="M11 11 L29 29 M29 11 L11 29" fill="none" stroke="#6b6460" stroke-width="5" stroke-linecap="round" stroke-dasharray="52" stroke-dashoffset="52"/></svg></div>`;
-function buildRows(box,pre,items,h,font,icon,extra=''){
-  items.forEach(([txt],i)=>{
-    const r=document.createElement('div');r.id=pre+i;r.className='o0';
-    r.style.cssText=`display:flex;align-items:center;gap:20px;height:${h}px;position:relative`;
-    r.innerHTML=(icon==='x'?ICON_X(pre+'i'+i):ICON_CK(pre+'i'+i))+
-      `<div class="big" style="font-size:${font}px;white-space:nowrap;position:relative;${extra}">${txt}</div>`;
-    $(box).appendChild(r);
-  });
+// sombra suave detrás del texto (solo alrededor de la franja de texto)
+function shade(y0,y1,a){
+  const el=$('shade'), R=170;
+  if(a<=0){el.style.opacity=0;return}
+  el.style.top=(y0-R)+'px'; el.style.height=(y1-y0+2*R)+'px';
+  el.style.background=`linear-gradient(180deg,rgba(10,6,7,0) 0px,rgba(10,6,7,.5) ${R}px,rgba(10,6,7,.5) ${y1-y0+R}px,rgba(10,6,7,0) ${y1-y0+2*R}px)`;
+  el.style.opacity=a;
 }
+
+// ---------- filas "No es solo" ----------
+const ICON_X=(id)=>`<div style="width:46px;height:46px;border-radius:50%;background:#d9d2c8;display:flex;align-items:center;justify-content:center;flex:none">
+  <svg viewBox="0 0 40 40" width="25"><path id="${id}" d="M11 11 L29 29 M29 11 L11 29" fill="none" stroke="#6b6460" stroke-width="5" stroke-linecap="round" stroke-dasharray="52" stroke-dashoffset="52"/></svg></div>`;
 const NO=[['Usar la máquina',29],['Hacer trazos',35]];
-buildRows('no_rows','no_r',NO,76,50,'x','color:#5c5552');
-const NE=[['Diseño',43],['Piel',45],['Colorimetría',47],['Técnicas',49],['Profundidad de trabajo',51]];
-buildRows('ne_rows','ne_r',NE,64,44,'ck');
-const star=document.createElement('div');star.id='ne_star';star.className='o0';
-star.style.cssText='margin:14px 0 4px;background:var(--vino);color:#fff;border-radius:18px;padding:16px 20px 14px;display:flex;align-items:center;gap:16px;border:3px solid #fff;box-shadow:0 0 0 2px var(--vino),0 10px 24px rgba(107,27,40,.3)';
-star.innerHTML=`<svg viewBox="0 0 40 40" width="44" style="flex:none"><path d="M20 3 L25 15 L38 16 L28 25 L31 38 L20 31 L9 38 L12 25 L2 16 L15 15 Z" fill="#fff"/></svg>
- <div><div class="label" style="font-size:17px;letter-spacing:.26em">Y sobre todo</div>
- <div class="big" style="font-size:46px;margin-top:6px;white-space:nowrap">Criterio propio</div>
- <div id="ne_starsub" class="label" style="font-size:16px;letter-spacing:.22em;margin-top:8px;opacity:0">Para cada procedimiento</div></div>`;
-$('ne_rows').appendChild(star);
-const BE=[['Evitar desastres',120],['Salir preparada para ejercer',126],['Corregir trabajos mal hechos',131],['Trabajos de alto valor',136],['Dominar diferentes técnicas',142]];
-buildRows('be_rows','be_r',BE,68,40,'ck');
-// líneas de tachado para "No es solo"
-NO.forEach((_,i)=>{const tx=$('no_r'+i).children[1];const s=document.createElement('div');s.id='no_s'+i;
-  s.style.cssText='position:absolute;left:-4px;right:-4px;top:52%;height:5px;background:var(--vino);border-radius:3px;transform-origin:0 50%;transform:scaleX(0)';tx.appendChild(s)});
-
-function rowsAnim(box,pre,items,win,h,t,icon){
-  let tot=0;
-  items.forEach(([txt,wi],i)=>{const ts=S(wi)-.05; show(pre+i,t,ts,win[1],{din:.3,dx:-40,dy:0,dout:.01});
-    $(pre+'i'+i).setAttribute('stroke-dashoffset',(icon==='x'?52:40)*(1-eOut(clamp((t-ts-.1)/.25))));
-    tot+=h*eOut(clamp((t-ts)/.3))});
-  return tot;
-}
+NO.forEach(([txt],i)=>{
+  const r=document.createElement('div');r.id='no_r'+i;r.className='o0';
+  r.style.cssText='display:flex;align-items:center;gap:20px;height:72px;position:relative';
+  r.innerHTML=ICON_X('no_ri'+i)+`<div class="big" style="font-size:48px;white-space:nowrap;position:relative;color:#5c5552">${txt}
+    <div id="no_s${i}" style="position:absolute;left:-4px;right:-4px;top:52%;height:5px;background:var(--vino);border-radius:3px;transform-origin:0 50%;transform:scaleX(0)"></div></div>`;
+  $('no_rows').appendChild(r);
+});
 
 window.render=function(t){
-  const capOn=renderCaptions(t);
+  const cap=renderCaptions(t);
 
-  // sombras
-  const inCL = t>=W_CL[0]&&t<W_CL[1]+.2, inTI = t>=W_TI[0]&&t<W_TI[1]+.2, inCTA = t>=CTA_S;
-  let low = capOn ? .85 : 0;
-  if(inCL) low=Math.max(low, clamp((t-W_CL[0]+.2)/.25)*clamp((W_CL[1]+.2-t)/.25));
-  if(inTI) low=Math.max(low, .9*clamp((t-W_TI[0]+.1)/.3)*clamp((W_TI[1]+.2-t)/.3));
-  if(inCTA) low=Math.max(low, eInOut(clamp((t-CTA_S)/.4)));
-  $('shadeLow').style.opacity=low;
-  $('shadeBand').style.opacity = V==='A' && t<HOOK_A_END+.2 ? clamp((HOOK_A_END+.2-t)/.25) : 0;
-  $('shadeMid').style.opacity = t>VEND ? .72*eInOut(clamp((t-VEND)/.45)) : 0;
+  // sombra: subtítulos, llamado, título, CTA
+  let sh=null;
+  if(cap) sh=[cap.y0,cap.y1,.85*cap.a];
+  if(t>=W_CL[0]&&t<W_CL[1]+.2) sh=[1160,1440,clamp((t-W_CL[0]+.2)/.25)*clamp((W_CL[1]+.2-t)/.25)];
+  if(t>=W_TI[0]&&t<W_TI[1]+.2) sh=[1150,1440,.9*clamp((t-W_TI[0]+.1)/.3)*clamp((W_TI[1]+.2-t)/.3)];
+  if(t>=CTA_S) sh=[1150,1460,eInOut(clamp((t-CTA_S)/.4))];
+  if(V==='A'&&t<HOOK_A_END+.2){ const y=t<TL.cuts[0]?690:330; sh=[y,y+280,.9*clamp((HOOK_A_END+.2-t)/.25)] }
+  if(sh) shade(...sh); else shade(0,0,0);
 
-  // GANCHO A
+  // GANCHO A: en el plano del estudio sube para no tapar la cara
   if(V==='A'){
+    $('hookA').style.top=(t<TL.cuts[0]?690:330)+'px';
     const ko=clamp((HOOK_A_END-t)/.2), sc=1.03-.03*eOut(clamp(t/.6));
     const h1=$('ha_1'); h1.style.opacity=t<HOOK_A_END?ko:0; h1.style.transform=`scale(${sc})`;
     show('ha_2',t,HS(88)-.06,HOOK_A_END,{din:.3,dy:16});
@@ -256,24 +242,16 @@ window.render=function(t){
 
   // NO ES SOLO
   show('no_card',t,W_NO[0],W_NO[1],{din:.4,dy:30});
-  $('no_rows').style.height=rowsAnim('no_rows','no_r',NO,W_NO,76,t,'x')+'px';
-  NO.forEach(([_,wi],i)=>$('no_s'+i).style.transform=`scaleX(${eOut(clamp((t-S(wi)-.35)/.3))})`);
-
-  // NECESITAS COMPRENDER
-  show('ne_card',t,W_NE[0],W_NE[1],{din:.4,dy:30});
-  { let h=rowsAnim('ne_rows','ne_r',NE,W_NE,64,t,'ck');
-    const ss=S(57)-.05; show('ne_star',t,ss,W_NE[1],{din:.35,dy:10,dout:.01}); h+=150*eOut(clamp((t-ss)/.3));
-    $('ne_starsub').style.opacity=clamp((t-S(59))/.3); $('ne_rows').style.height=h+'px'; }
+  { let h=0; NO.forEach(([_,wi],i)=>{const ts=S(wi)-.05; show('no_r'+i,t,ts,W_NO[1],{din:.3,dx:-40,dy:0,dout:.01});
+      $('no_ri'+i).setAttribute('stroke-dashoffset',52*(1-eOut(clamp((t-ts-.1)/.25))));
+      $('no_s'+i).style.transform=`scaleX(${eOut(clamp((t-S(wi)-.35)/.3))})`; h+=72*eOut(clamp((t-ts)/.3))});
+    $('no_rows').style.height=h+'px'; }
 
   // TITULO
   show('ti_pill',t,W_TI[0],W_TI[1],{din:.4});
-  show('ti_sub',t,S(106)-.05,W_TI[1],{din:.4,dy:12});
-  show('ti_name',t,S(112)-.05,W_TI[1],{din:.45});
-  if(t>=W_TI[0]&&t<W_TI[1]){$('ti_line').style.transform=`scaleX(${eOut(clamp((t-S(112)-.25)/.5))})`;$('ti_line').style.opacity=clamp((W_TI[1]-t)/.2)}else $('ti_line').style.opacity=0;
-
-  // BENEFICIOS
-  show('be_card',t,W_BE[0],W_BE[1],{din:.4,dy:30});
-  $('be_rows').style.height=rowsAnim('be_rows','be_r',BE,W_BE,68,t,'ck')+'px';
+  show('ti_name',t,W_TI[0]+.1,W_TI[1],{din:.45});
+  if(t>=W_TI[0]&&t<W_TI[1]){$('ti_line').style.transform=`scaleX(${eOut(clamp((t-W_TI[0]-.35)/.5))})`;$('ti_line').style.opacity=clamp((W_TI[1]-t)/.2)}else $('ti_line').style.opacity=0;
+  show('ti_sub',t,W_TI[0]+.3,W_TI[1],{din:.4,dy:12});
 
   // CTA
   const END=DUR+1;
@@ -283,7 +261,7 @@ window.render=function(t){
     const caret=(t<t0+.5&&t>CTA_S+.15&&Math.floor(t*3)%2===0)?'<span style="color:#6B1B28;font-weight:400">|</span>':'';
     $('ct_txt').innerHTML='QUIERO'.slice(0,n)+caret; $('ct_ph').style.opacity=n>0?0:1; }
   show('ct_sub',t,S(164)-.05,END,{din:.45,dy:12});
-  show('ct_at',t,VEND+.05,END,{din:.5,dy:10});
+  show('ct_at',t,Math.min(VEND-.2,TL.speech_end),END,{din:.5,dy:10});
 };
 window.render(0);
 </script>

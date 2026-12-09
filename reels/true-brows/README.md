@@ -58,10 +58,13 @@ La voz en off se ecualiza y el sonido directo se iguala en volumen para que no s
 Gráficos: subtítulos por frase con palabra clave, tarjetas "No es solo", "Necesitas comprender", título True Brows,
 "True Brows te ayudará a", el llamado a profesionales con etiquetas (cejas · pestañas · cosmetóloga) y el CTA "Comenta QUIERO".
 Sin logo de DBÚ Academy (a pedido): solo @daymabeauty en la tarjeta final.
+**Sin tapar caras:** en `overlay_v5.html` hay una tabla `FACES` con las franjas donde hay caras en cada toma
+(anotada a mano, revisada con `face_map.py`/`face_check.py`). Cada subtítulo elige la posición libre más cercana a la
+habitual; el texto a cámara y el CTA van debajo del mentón; el cierre ya no desenfoca la cara (`composite_v5.py`).
 
 ```bash
 python3 v5/build_v5.py video_nuevo.mov A salida_A/     # o B
 python3 v5/audio_v5.py salida_A/vo.wav salida_A/timeline.json      # (ejecutar dentro de salida_A/)
 node v5/render_v5.js salida_A/timeline.json salida_A/ov
-python3 v4/composite_v4.py salida_A/base_cut.mp4 salida_A/ov mix_music.wav reel_A.mp4 salida_A/timeline.json
+python3 v5/composite_v5.py salida_A/base_cut.mp4 salida_A/ov mix_music.wav reel_A.mp4 salida_A/timeline.json
 ```

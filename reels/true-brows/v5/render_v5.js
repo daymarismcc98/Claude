@@ -11,7 +11,7 @@ const built = path.join(DIR, 'overlay_v5_built_' + tl.version + '.html'); fs.wri
   const browser = await chromium.launch();
   const jobs = times ? times.map(t => ({ t, name: `t_${t.toFixed(2)}.png` }))
     : Array.from({ length: Math.round(tl.dur * FPS) }, (_, i) => ({ t: i / FPS, name: `${String(i).padStart(5, '0')}.png` }));
-  const W = times ? 1 : 4; let next = 0;
+  const W = times ? Math.min(4, jobs.length) : 4; let next = 0;
   await Promise.all(Array.from({ length: W }, async () => {
     const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
     page.on('pageerror', e => console.error('PAGE ERROR', e.message));

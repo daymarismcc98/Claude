@@ -10,7 +10,7 @@ import pyloudnorm as pyln
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, VER, OUT = sys.argv[1], sys.argv[2].upper(), sys.argv[3]
 FPS, SR = 30, 44100
-END_HOLD = 1.1          # tarjeta final (congelado) tras el último cuadro
+END_HOLD = .6           # cierre: último cuadro congelado (nítido) tras el final
 CAM_FROM = 46.567       # desde aquí la fuente es ella a cámara (sonido directo)
 
 SRC_CUTS = [0.5, 1.667, 3.4, 5.067, 5.767, 6.933, 8.333, 8.867, 9.433, 10.367, 10.967, 12.333, 13.367, 14.4, 15.8,
@@ -56,9 +56,10 @@ def main():
     segs = json.load(open(os.path.join(HERE, 'asr.json')))['segments']
 
     # ---- video: duración por pieza y cortes en la nueva línea de tiempo ----
-    cuts, f = [], 0
+    cuts, f, vmap = [], 0, []
     for a, b, sp in VIDEO:
         n = round((b - a) / sp)
+        vmap.append([round(f / FPS, 4), round((f + n) / FPS, 4), round(a / FPS, 4), round(sp, 6)])
         if f: cuts.append(round(f / FPS, 3))
         for c in SRC_CUTS:
             if a / FPS + .02 < c < b / FPS - .02:
@@ -100,7 +101,7 @@ def main():
     words = lists['main']
     speech_end = max(w['e'] for w in words if w)
     json.dump({'version': VER, 'dur': dur, 'vid_end': vid_end, 'cuts': sorted(set(cuts)), 'words': words,
-               'hook': lists['hook'], 'body_start': round(BODY_START, 3), 'speech_end': round(speech_end, 3)},
+               'hook': lists['hook'], 'vmap': vmap, 'body_start': round(BODY_START, 3), 'speech_end': round(speech_end, 3)},
               open(os.path.join(OUT, 'timeline.json'), 'w'), ensure_ascii=False)
     print(f'{VER}: video {vid_end}s, dur {dur}s, speech end {speech_end:.2f}, cam gain {20*np.log10(cam_gain):+.1f} dB, cuts {len(cuts)}')
 
