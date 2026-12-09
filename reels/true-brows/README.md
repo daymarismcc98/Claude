@@ -39,3 +39,28 @@ python3 v4/audio_v4.py salida/vo.wav salida/timeline.json
 node v4/render_v4.js salida/timeline.json salida/ov
 python3 v4/composite_v4.py salida/base_cut.mp4 salida/ov mix_music.wav reel.mp4 salida/timeline.json
 ```
+
+## Versión 5 (`v5/`): nuevo guion (voz en off + cierre a cámara), dos ganchos
+
+El video nuevo tiene la voz en off sobre tomas del curso y el cierre grabado a cámara con sonido directo.
+Se arman dos versiones con el mismo cuerpo y distinto gancho:
+
+- **A — "Casos como estos llegan todos los días a mi estudio"** sobre el microblading mal realizado y luego el estudio.
+  En el cuerpo se quita la repetición: "Para que evites casos como estos | y obtengas resultados como estos".
+  Termina a cámara: "Si ya te dedicas al mundo de la belleza… comenta la palabra quiero…".
+- **B — Ella a cámara: "Si ya te dedicas al mundo de la belleza, realizas cejas, pestañas o eres cosmetóloga"**
+  y sigue "si quieres aprender micropigmentación…"; cierra a cámara con "comenta la palabra quiero…".
+
+Las uniones de voz se verificaron transcribiendo la voz reensamblada. La fuente tiene huecos de tiempo en el video,
+así que `build_v5.py` trabaja sobre una copia a 30 fps exactos para que la parte a cámara quede sincronizada.
+La voz en off se ecualiza y el sonido directo se iguala en volumen para que no se note el cambio de micrófono.
+
+Gráficos: subtítulos por frase con palabra clave, tarjetas "No es solo", "Necesitas comprender", título True Brows,
+"True Brows te ayudará a", el llamado a profesionales con etiquetas (cejas · pestañas · cosmetóloga) y el CTA "Comenta QUIERO".
+
+```bash
+python3 v5/build_v5.py video_nuevo.mov A salida_A/     # o B
+python3 v5/audio_v5.py salida_A/vo.wav salida_A/timeline.json      # (ejecutar dentro de salida_A/)
+node v5/render_v5.js salida_A/timeline.json salida_A/ov
+python3 v4/composite_v4.py salida_A/base_cut.mp4 salida_A/ov mix_music.wav reel_A.mp4 salida_A/timeline.json
+```

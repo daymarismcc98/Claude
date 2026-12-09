@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Overlay True Brows v5</title>
+<style>
+@font-face{font-family:IT;font-weight:800;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+@font-face{font-family:IT;font-weight:900;src:url(../node_modules/@fontsource/inter-tight/files/inter-tight-latin-900-normal.woff2)}
+@font-face{font-family:MS;font-weight:500;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:MS;font-weight:600;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+:root{--vino:#6B1B28;--crema:#F5F1EA;--negro:#141213}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{position:relative;font-family:IT,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.abs{position:absolute;left:0;width:1080px}
+.c{display:flex;flex-direction:column;align-items:center;text-align:center}
+.o0{opacity:0}
+.label{font-family:MS;font-weight:600;font-size:24px;letter-spacing:.3em;text-transform:uppercase;padding-left:.3em}
+.big{font-weight:900;letter-spacing:-.025em;line-height:.95;text-transform:uppercase}
+.ts{text-shadow:0 4px 24px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.35)}
+.pill{display:inline-block;background:var(--vino);color:#fff;border:3px solid #fff;border-radius:999px;
+  font-weight:800;text-transform:uppercase;letter-spacing:-.01em;padding:.1em .5em .12em;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.card{background:var(--crema);color:var(--negro);border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.chip{display:inline-block;background:var(--crema);color:var(--vino);border-radius:999px;font-weight:900;font-size:38px;
+  text-transform:uppercase;letter-spacing:-.01em;padding:10px 26px 11px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+#wm{position:absolute;top:196px;left:430px;width:220px;opacity:0}
+#shadeLow{position:absolute;left:0;top:960px;width:1080px;height:760px;opacity:0;
+  background:linear-gradient(180deg,rgba(10,6,7,0) 0%,rgba(10,6,7,.55) 38%,rgba(10,6,7,.55) 70%,rgba(10,6,7,0) 100%)}
+#shadeBand{position:absolute;left:0;top:520px;width:1080px;height:700px;opacity:0;
+  background:linear-gradient(180deg,rgba(10,6,7,0) 0%,rgba(10,6,7,.5) 30%,rgba(10,6,7,.5) 70%,rgba(10,6,7,0) 100%)}
+#shadeMid{position:absolute;inset:0;opacity:0;
+  background:linear-gradient(180deg,rgba(10,6,7,.15) 0%,rgba(10,6,7,.55) 35%,rgba(10,6,7,.6) 65%,rgba(10,6,7,.25) 100%)}
+#cap{position:absolute;left:110px;width:860px;top:1250px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}
+.w{display:inline-block;font-weight:800;font-size:52px;line-height:1.14;letter-spacing:-.01em;text-transform:uppercase;
+  text-shadow:0 3px 0 rgba(0,0,0,.22),0 0 18px rgba(0,0,0,.55)}
+.k{display:inline-flex;gap:14px;background:var(--vino);border:3px solid #fff;border-radius:12px;padding:0 .22em;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.k .w{text-shadow:none}
+.rows{position:relative;overflow:hidden;height:0;padding:0 6px;margin:0 -6px}
+</style>
+</head>
+<body>
+<div id="shadeMid"></div>
+<div id="shadeBand"></div>
+<div id="shadeLow"></div>
+<div id="wm"></div>
+
+<!-- GANCHO A: casos como estos -->
+<div id="hookA" class="abs c" style="top:690px">
+  <div id="ha_1" class="big ts" style="font-size:88px">Casos como estos</div>
+  <div id="ha_2" class="o0" style="display:flex;align-items:center;gap:18px;margin-top:22px">
+    <span class="big ts" style="font-size:62px">llegan</span>
+    <span class="pill" style="font-size:58px;font-weight:900;transform:rotate(-2deg)">todos los días</span>
+  </div>
+  <div id="ha_3" class="big ts o0" style="font-size:62px;margin-top:18px">a mi estudio</div>
+</div>
+
+<!-- LLAMADO A PROFESIONALES (gancho B / cierre A) -->
+<div id="callout" class="abs c" style="top:1110px">
+  <div id="cl_lab" class="label ts o0" style="font-size:24px">Esto es para ti</div>
+  <div id="cl_big" class="big ts o0" style="font-size:80px;margin-top:16px;line-height:1">¿Ya trabajas<br>en belleza?</div>
+  <div id="cl_chips" style="display:flex;gap:14px;margin-top:26px">
+    <div id="cl_c0" class="chip o0">Cejas</div><div id="cl_c1" class="chip o0">Pestañas</div><div id="cl_c2" class="chip o0">Cosmetóloga</div>
+  </div>
+</div>
+
+<!-- SUBTITULOS -->
+<div id="cap"></div>
+
+<!-- NO ES SOLO -->
+<div id="m_no" class="abs" style="top:740px;left:170px;width:740px">
+  <div id="no_card" class="card o0" style="padding:34px 42px 30px">
+    <div class="label" style="color:var(--vino);font-size:20px;letter-spacing:.26em">Aprender micropigmentación</div>
+    <div class="big" style="font-size:66px;margin-top:10px">No es solo</div>
+    <div id="no_rows" class="rows" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<!-- NECESITAS COMPRENDER -->
+<div id="m_ne" class="abs" style="top:640px;left:170px;width:740px">
+  <div id="ne_card" class="card o0" style="padding:32px 40px 30px">
+    <div class="label" style="color:var(--vino);font-size:20px;letter-spacing:.26em">Necesitas comprender</div>
+    <div id="ne_rows" class="rows" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<!-- TITULO -->
+<div id="title" class="abs c" style="top:930px">
+  <div id="ti_pill" class="pill o0" style="font-family:MS;font-weight:600;font-size:24px;letter-spacing:.32em;padding:.45em .7em .45em 1.02em;border-width:2px">Formación integral</div>
+  <div id="ti_sub" class="label ts o0" style="margin-top:20px">Micropigmentación de cejas</div>
+  <div id="ti_name" class="big ts o0" style="font-size:140px;margin-top:26px;line-height:.9">True<br>Brows</div>
+  <div id="ti_line" style="width:360px;height:9px;background:var(--vino);border:2px solid #fff;border-radius:6px;margin-top:22px;transform:scaleX(0)"></div>
+</div>
+
+<!-- BENEFICIOS -->
+<div id="m_be" class="abs" style="top:690px;left:110px;width:860px">
+  <div id="be_card" class="card o0" style="padding:32px 40px 30px">
+    <div class="label" style="color:var(--vino);font-size:20px;letter-spacing:.26em">True Brows te ayudará a</div>
+    <div id="be_rows" class="rows" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div id="cta" class="abs c" style="top:1100px">
+  <div id="ct_com" class="big ts o0" style="font-size:100px">Comenta</div>
+  <div id="ct_box" class="o0" style="margin-top:22px;width:620px;height:104px;background:#fff;border-radius:52px;display:flex;align-items:center;padding:0 12px;box-shadow:0 16px 40px rgba(0,0,0,.4);position:relative">
+    <div style="width:80px;height:80px;border-radius:50%;background:var(--crema);border:3px solid var(--vino);display:flex;align-items:center;justify-content:center;flex:none">
+      <svg viewBox="0 0 60 60" width="46"><circle cx="30" cy="22" r="12" fill="#6B1B28"/><path d="M8 54 C10 40 20 35 30 35 C40 35 50 40 52 54Z" fill="#6B1B28"/></svg>
+    </div>
+    <div id="ct_txt" style="flex:1;padding-left:22px;text-align:left;font-weight:900;font-size:56px;color:var(--negro);letter-spacing:-.02em;white-space:nowrap"></div>
+    <div id="ct_ph" style="position:absolute;left:116px;font-family:MS;font-weight:500;font-size:26px;color:#8b8585">Añade un comentario...</div>
+    <div id="ct_send" style="width:80px;height:80px;border-radius:50%;background:var(--vino);display:flex;align-items:center;justify-content:center;flex:none">
+      <svg viewBox="0 0 48 48" width="36"><path d="M6 24 L42 8 L32 42 L24 28 Z" fill="#fff"/><path d="M24 28 L42 8" stroke="#6B1B28" stroke-width="3"/></svg>
+    </div>
+  </div>
+  <div id="ct_sub" class="label ts o0" style="margin-top:28px;font-size:23px;letter-spacing:.2em;line-height:1.55">y te daré toda<br>la información</div>
+</div>
+<div id="endc" class="abs c" style="top:700px">
+  <div id="ct_logo" class="o0" style="width:380px"></div>
+  <div id="ct_at" class="label ts o0" style="margin-top:16px;font-size:22px">@daymabeauty</div>
+</div>
+
+<script>
+const LOGO_H = `__LOGO_H__`;
+const TL = __TIMELINE__;
+const V = TL.version, DUR = TL.dur, VEND = TL.vid_end, B0 = TL.body_start;
+document.getElementById('wm').innerHTML = LOGO_H;
+document.getElementById('ct_logo').innerHTML = LOGO_H;
+const $ = id => document.getElementById(id);
+const S = i => TL.words[i].s, E = i => TL.words[i].e;
+const HS = i => TL.hook[i].s;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eOut=p=>1-Math.pow(1-p,3);
+const eInOut=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+
+function show(el,t,s,e,o={}){
+  if(typeof el==='string') el=$(el);
+  const din=o.din??.35, dout=o.dout??.2, dy=o.dy??24, dx=o.dx??0, base=o.base??'';
+  if(t<s||t>=e){el.style.opacity=0;return 0}
+  const k=eOut(clamp((t-s)/din)), ko=clamp((e-t)/dout);
+  el.style.opacity=k*ko;
+  el.style.transform=`${base} translate(${(1-k)*dx}px,${(1-k)*dy}px)`;
+  return 1;
+}
+
+// texto a mostrar ("micro" + "pigmentación" -> una sola palabra)
+function disp(i){
+  const w=TL.words[i].t.replace(/[.,"]/g,'');
+  if(w.toLowerCase()==='micro') return 'MICROPIGMENTACIÓN';
+  if(w.toLowerCase()==='pigmentación' && i>0 && TL.words[i-1] && TL.words[i-1].t.toLowerCase()==='micro') return '';
+  return w.toUpperCase();
+}
+
+// ---------- ventanas ----------
+const W_NO=[S(22)-.06, S(40)-.1], W_NE=[S(40)-.06, S(62)-.1];
+const W_TI=[S(105)-.06, S(117)-.08];
+const CTA_S=S(160)-.06;
+const W_BE=[S(115)-.06, V==='A' ? S(145)-.12 : CTA_S-.04];
+const W_CL = V==='A' ? [S(145)-.08, CTA_S-.04] : [-1, B0-.08];
+const HOOK_A_END = B0-.1;
+
+// ---------- subtítulos por frase ----------
+let PHR=[[0,4,[3]],[5,12,[7]],[13,18,[16]],[19,21,[20,21]],
+         [62,65,[65]],[66,70,[67]],[71,74,[74]],[75,80,[]],
+         [81,86,[83]],[87,94,[89,90,91]],[95,99,[97]],[100,104,[103,104]]];
+if(V==='A') PHR=PHR.filter(p=>p[0]!==87);
+const LIMS=[W_NO[0],W_NE[0],W_TI[0],W_BE[0],W_CL[0],CTA_S];
+const CHUNKS=PHR.map(([a,b,ks],j)=>{
+  const nextS = j+1<PHR.length ? S(PHR[j+1][0]) : 99;
+  const lim = LIMS.filter(x=>x>S(a)).reduce((m,x)=>Math.min(m,x),99);
+  return {a,b,ks,s:S(a)-.06,e:Math.min(nextS-.03,E(b)+.4,lim)};
+});
+const capEl=$('cap'); let capIdx=-1, capWords=[];
+function renderCaptions(t){
+  const idx=CHUNKS.findIndex(c=>t>=c.s&&t<c.e);
+  if(idx!==capIdx){
+    capEl.innerHTML=''; capWords=[];
+    if(idx>=0){ const c=CHUNKS[idx]; let grp=null;
+      for(let i=c.a;i<=c.b;i++){
+        const txt=disp(i); if(!txt) continue;
+        const d=document.createElement('div'); d.className='w'; d.textContent=txt; capWords.push([i,d]);
+        if(c.ks.includes(i)){ if(!grp){grp=document.createElement('div');grp.className='k';capEl.appendChild(grp)} grp.appendChild(d) }
+        else { grp=null; capEl.appendChild(d) }
+      }
+    }
+    capIdx=idx;
+  }
+  if(idx<0){capEl.style.opacity=0;return 0}
+  const c=CHUNKS[idx], k=eOut(clamp((t-c.s)/.16)), ko=clamp((c.e-t)/.08);
+  capEl.style.opacity=k*ko; capEl.style.transform=`translateY(${(1-k)*12}px)`;
+  for(const [i,d] of capWords){ const on = t>=S(i)-.04;
+    if(d.parentNode.classList.contains('k')){ d.style.opacity=1; if(d===d.parentNode.firstChild) d.parentNode.style.opacity = on?1:.55 }
+    else d.style.opacity = on ? 1 : .42 }
+  return 1;
+}
+
+// ---------- filas de tarjetas ----------
+const ICON_CK=(id)=>`<div style="width:48px;height:48px;border-radius:12px;background:var(--vino);display:flex;align-items:center;justify-content:center;flex:none">
+  <svg viewBox="0 0 40 40" width="31"><path id="${id}" d="M9 21 L17 29 L32 12" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/></svg></div>`;
+const ICON_X=(id)=>`<div style="width:48px;height:48px;border-radius:50%;background:#d9d2c8;display:flex;align-items:center;justify-content:center;flex:none">
+  <svg viewBox="0 0 40 40" width="26"><path id="${id}" d="M11 11 L29 29 M29 11 L11 29" fill="none" stroke="#6b6460" stroke-width="5" stroke-linecap="round" stroke-dasharray="52" stroke-dashoffset="52"/></svg></div>`;
+function buildRows(box,pre,items,h,font,icon,extra=''){
+  items.forEach(([txt],i)=>{
+    const r=document.createElement('div');r.id=pre+i;r.className='o0';
+    r.style.cssText=`display:flex;align-items:center;gap:20px;height:${h}px;position:relative`;
+    r.innerHTML=(icon==='x'?ICON_X(pre+'i'+i):ICON_CK(pre+'i'+i))+
+      `<div class="big" style="font-size:${font}px;white-space:nowrap;position:relative;${extra}">${txt}</div>`;
+    $(box).appendChild(r);
+  });
+}
+const NO=[['Usar la máquina',29],['Hacer trazos',35]];
+buildRows('no_rows','no_r',NO,76,50,'x','color:#5c5552');
+const NE=[['Diseño',43],['Piel',45],['Colorimetría',47],['Técnicas',49],['Profundidad de trabajo',51]];
+buildRows('ne_rows','ne_r',NE,64,44,'ck');
+const star=document.createElement('div');star.id='ne_star';star.className='o0';
+star.style.cssText='margin:14px 0 4px;background:var(--vino);color:#fff;border-radius:18px;padding:16px 20px 14px;display:flex;align-items:center;gap:16px;border:3px solid #fff;box-shadow:0 0 0 2px var(--vino),0 10px 24px rgba(107,27,40,.3)';
+star.innerHTML=`<svg viewBox="0 0 40 40" width="44" style="flex:none"><path d="M20 3 L25 15 L38 16 L28 25 L31 38 L20 31 L9 38 L12 25 L2 16 L15 15 Z" fill="#fff"/></svg>
+ <div><div class="label" style="font-size:17px;letter-spacing:.26em">Y sobre todo</div>
+ <div class="big" style="font-size:46px;margin-top:6px;white-space:nowrap">Criterio propio</div>
+ <div id="ne_starsub" class="label" style="font-size:16px;letter-spacing:.22em;margin-top:8px;opacity:0">Para cada procedimiento</div></div>`;
+$('ne_rows').appendChild(star);
+const BE=[['Evitar desastres',120],['Salir preparada para ejercer',126],['Corregir trabajos mal hechos',131],['Trabajos de alto valor',136],['Dominar diferentes técnicas',142]];
+buildRows('be_rows','be_r',BE,68,40,'ck');
+// líneas de tachado para "No es solo"
+NO.forEach((_,i)=>{const tx=$('no_r'+i).children[1];const s=document.createElement('div');s.id='no_s'+i;
+  s.style.cssText='position:absolute;left:-4px;right:-4px;top:52%;height:5px;background:var(--vino);border-radius:3px;transform-origin:0 50%;transform:scaleX(0)';tx.appendChild(s)});
+
+function rowsAnim(box,pre,items,win,h,t,icon){
+  let tot=0;
+  items.forEach(([txt,wi],i)=>{const ts=S(wi)-.05; show(pre+i,t,ts,win[1],{din:.3,dx:-40,dy:0,dout:.01});
+    $(pre+'i'+i).setAttribute('stroke-dashoffset',(icon==='x'?52:40)*(1-eOut(clamp((t-ts-.1)/.25))));
+    tot+=h*eOut(clamp((t-ts)/.3))});
+  return tot;
+}
+
+window.render=function(t){
+  const capOn=renderCaptions(t);
+
+  // marca de agua (no en gancho ni CTA)
+  show('wm',t,B0+.3,CTA_S,{din:.5,dout:.3,dy:0});
+
+  // sombras
+  const inCL = t>=W_CL[0]&&t<W_CL[1]+.2, inTI = t>=W_TI[0]&&t<W_TI[1]+.2, inCTA = t>=CTA_S;
+  let low = capOn ? .85 : 0;
+  if(inCL) low=Math.max(low, clamp((t-W_CL[0]+.2)/.25)*clamp((W_CL[1]+.2-t)/.25));
+  if(inTI) low=Math.max(low, .9*clamp((t-W_TI[0]+.1)/.3)*clamp((W_TI[1]+.2-t)/.3));
+  if(inCTA) low=Math.max(low, eInOut(clamp((t-CTA_S)/.4)));
+  $('shadeLow').style.opacity=low;
+  $('shadeBand').style.opacity = V==='A' && t<HOOK_A_END+.2 ? clamp((HOOK_A_END+.2-t)/.25) : 0;
+  $('shadeMid').style.opacity = t>VEND ? .72*eInOut(clamp((t-VEND)/.45)) : 0;
+
+  // GANCHO A
+  if(V==='A'){
+    const ko=clamp((HOOK_A_END-t)/.2), sc=1.03-.03*eOut(clamp(t/.6));
+    const h1=$('ha_1'); h1.style.opacity=t<HOOK_A_END?ko:0; h1.style.transform=`scale(${sc})`;
+    show('ha_2',t,HS(88)-.06,HOOK_A_END,{din:.3,dy:16});
+    show('ha_3',t,HS(92)-.06,HOOK_A_END,{din:.3,dy:16});
+  } else { ['ha_1','ha_2','ha_3'].forEach(id=>$(id).style.opacity=0) }
+
+  // LLAMADO A PROFESIONALES
+  { const [a,b]=W_CL; const first = V==='B';
+    show('cl_lab',t,a,b,{din:first?.01:.35,dy:first?0:14});
+    show('cl_big',t,a+(first?0:.1),b,{din:first?.01:.4,dy:first?0:20});
+    if(first && t<b){ $('cl_big').style.transform=`scale(${1.03-.03*eOut(clamp(t/.6))})` }
+    [155,156,159].forEach((wi,j)=>show('cl_c'+j,t,S(wi)-.05,b,{din:.3,dy:18})); }
+
+  // NO ES SOLO
+  show('no_card',t,W_NO[0],W_NO[1],{din:.4,dy:30});
+  $('no_rows').style.height=rowsAnim('no_rows','no_r',NO,W_NO,76,t,'x')+'px';
+  NO.forEach(([_,wi],i)=>$('no_s'+i).style.transform=`scaleX(${eOut(clamp((t-S(wi)-.35)/.3))})`);
+
+  // NECESITAS COMPRENDER
+  show('ne_card',t,W_NE[0],W_NE[1],{din:.4,dy:30});
+  { let h=rowsAnim('ne_rows','ne_r',NE,W_NE,64,t,'ck');
+    const ss=S(57)-.05; show('ne_star',t,ss,W_NE[1],{din:.35,dy:10,dout:.01}); h+=150*eOut(clamp((t-ss)/.3));
+    $('ne_starsub').style.opacity=clamp((t-S(59))/.3); $('ne_rows').style.height=h+'px'; }
+
+  // TITULO
+  show('ti_pill',t,W_TI[0],W_TI[1],{din:.4});
+  show('ti_sub',t,S(106)-.05,W_TI[1],{din:.4,dy:12});
+  show('ti_name',t,S(112)-.05,W_TI[1],{din:.45});
+  if(t>=W_TI[0]&&t<W_TI[1]){$('ti_line').style.transform=`scaleX(${eOut(clamp((t-S(112)-.25)/.5))})`;$('ti_line').style.opacity=clamp((W_TI[1]-t)/.2)}else $('ti_line').style.opacity=0;
+
+  // BENEFICIOS
+  show('be_card',t,W_BE[0],W_BE[1],{din:.4,dy:30});
+  $('be_rows').style.height=rowsAnim('be_rows','be_r',BE,W_BE,68,t,'ck')+'px';
+
+  // CTA
+  const END=DUR+1;
+  show('ct_com',t,CTA_S,END,{din:.4});
+  show('ct_box',t,CTA_S+.15,END,{din:.4});
+  { const t0=S(163)+.02, n=clamp(Math.floor((t-t0)/.06)+1,0,6);
+    const caret=(t<t0+.5&&t>CTA_S+.15&&Math.floor(t*3)%2===0)?'<span style="color:#6B1B28;font-weight:400">|</span>':'';
+    $('ct_txt').innerHTML='QUIERO'.slice(0,n)+caret; $('ct_ph').style.opacity=n>0?0:1; }
+  show('ct_sub',t,S(164)-.05,END,{din:.45,dy:12});
+  show('ct_logo',t,VEND+.05,END,{din:.5,dy:14});
+  show('ct_at',t,VEND+.3,END,{din:.5,dy:10});
+};
+window.render(0);
+</script>
+</body>
+</html>

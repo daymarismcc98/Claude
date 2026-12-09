@@ -4,3 +4,4 @@ ov/
 test/
 *.png
 overlay_v4_built.html
+overlay_v5_built_*.html
